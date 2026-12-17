@@ -1,68 +1,205 @@
-# BANKVISION — Intelligent Banking & Campaign Analytics Platform
+# BankVision – Intelligent Banking & Campaign Analytics Platform
 
-**BANKVISION** is a full-stack machine learning analytics dashboard built around the **Bank Term Deposit Subscription Prediction** project (UCI Bank Marketing dataset, 45,211 records). It integrates the saved Scikit-learn `GradientBoostingClassifier` pipeline (`models/bank_term_deposit_model.pkl`), `models/model_config.json`, pre-computed test evaluations, and interactive business simulation tools without modifying or retraining the underlying model.
+BankVision is an interactive banking analytics and machine-learning dashboard that predicts whether a bank customer is likely to subscribe to a term deposit. It combines customer analysis, campaign insights, model evaluation, prediction tools, segmentation, and decision-support features in one Streamlit application.
 
----
+## Project Highlights
 
-## Key Highlights & Model Summary
+- End-to-end bank marketing data analysis and preprocessing
+- Comparison of multiple classification algorithms
+- Tuned Gradient Boosting model for term-deposit subscription prediction
+- Customer segmentation based on predicted subscription probability
+- Interactive visual analytics with Plotly
+- Individual and batch prediction workflows
+- Campaign planning and marketing-budget allocation tools
+- What-if campaign simulator
+- Human review workflow for model-assisted decisions
+- Model explainability using permutation feature importance
+- Dataset health checks and threshold exploration
+- Executive reporting and downloadable results
 
-- **Dataset:** UCI Bank Marketing (`dataset/bank-full.csv`, 45,211 records, 17 original columns, 11.70% positive class).
-- **Leakage Prevention:** Excludes post-call `duration` and current-campaign `campaign` contact counts.
-- **Feature Engineering:** 14 pre-campaign inputs + 8 engineered features = 22 model features (`was_previously_contacted`, `previous_success`, `age_group`, `balance_category`, `has_previous_campaign`, `previous_contact_category`, `financial_commitments`, `has_any_loan`).
-- **Final Selected Model:** Tuned Gradient Boosting Classifier (selected from 9 benchmarked algorithms).
-- **Validation-Selected Threshold:** `0.16`
-- **Untouched Test-Set Performance (`n = 9,043`):**
-  - Accuracy: **86.72%** | Precision: **44.50%** | Recall: **54.73%** | F1 Score: **49.09%**
-  - ROC-AUC: **80.13%** | PR-AUC: **45.80%** | Log Loss: **0.2838**
-  - Confusion Matrix: `TN = 7,263`, `FP = 722`, `FN = 479`, `TP = 579`
+## Dashboard Modules
 
----
+The dashboard includes the following sections:
 
-## Dashboard Modules (16 Pages)
+1. Executive Overview
+2. Customer Profiles
+3. Data Explorer
+4. Campaign Intelligence
+5. Customer Segmentation
+6. Model Laboratory
+7. Prediction Results
+8. Model Explainability
+9. Prediction Studio
+10. Batch Prediction
+11. Smart Marketing Allocation
+12. What-if Simulator
+13. Human Review Center
+14. Banking Insights
+15. Executive Reports
+16. Dataset Health Monitor
+17. Threshold Optimization Explorer
+18. Customer Similarity Explorer
+19. Project Information
 
-1. **Executive Overview** — Portfolio KPIs, 8 interactive Plotly visualizations, dynamic business highlights, and Dataset Health Monitor.
-2. **Customer Profiles** — Demographic & financial analytics with multi-dimensional filtering.
-3. **Data Explorer** — Search, filter, sort, paginate, and export historical customer records.
-4. **Campaign Intelligence** — Monthly heatmaps, channel effectiveness, prior contact analysis, and historical trend analytics.
-5. **Customer Segmentation** — High (≥60%), Medium (30%–60%), and Low (<30%) potential tiers with priority ranking and CSV download.
-6. **Model Laboratory** — Interactive comparison of all 9 algorithms, hyperparameter tuning results, ROC/PR curves, confusion matrix, and threshold explorer.
-7. **Prediction Results** — Test-set outcome auditing (`outputs/test_predictions.csv`), error filtering, and individual decision card drilldown.
-8. **Model Explainability** — 22-feature permutation importance, authentic local SHAP (`TreeExplainer`) explanations, and Customer Similarity Explorer.
-9. **Prediction Studio** — Real-time single-customer scoring with probability gauge, SHAP drivers, and Customer Decision Card PDF export.
-10. **Batch Prediction** — CSV upload & validation, leakage-guard stripping, bulk scoring, and CSV/Excel exports.
-11. **Smart Marketing Allocation** — Budget- and capacity-constrained outreach prioritization ranked purely by predicted probability.
-12. **What-if Simulator** — Interactive threshold, budget, capacity, and scenario comparison simulator.
-13. **Human Review Center** — Confidence-based routing (auto-accept, manual review, low-confidence), editable review queue, and calibration insights.
-14. **Banking Insights** — Rule-driven automated Business Intelligence Assistant Q&A and strategic recommendations.
-15. **Executive Reports** — 14-section printable PDF Executive Report generator and multi-sheet Excel/CSV export hub.
-16. **Project Information** — Methodology documentation, model governance, and Responsible AI limitations.
+## Selected Model Performance
 
----
+The selected model is a tuned **Gradient Boosting Classifier**. The classification threshold was selected using validation data.
 
-## Setup & Running the Dashboard
+| Metric | Test Result |
+|---|---:|
+| Accuracy | 0.8672 |
+| Precision | 0.4450 |
+| Recall | 0.5473 |
+| F1 Score | 0.4909 |
+| ROC-AUC | 0.8013 |
+| PR-AUC | 0.4580 |
+| Log Loss | 0.2838 |
 
-> **Environment Note:** The saved Scikit-learn pipeline (`models/bank_term_deposit_model.pkl`) requires **Python 3.13** and **Scikit-learn 1.8.0** (configured in `.venv313`). Do not upgrade or downgrade `scikit-learn` silently.
+**Confusion matrix**
 
-### 1. Activate the Python 3.13 virtual environment
+| | Predicted: No | Predicted: Yes |
+|---|---:|---:|
+| Actual: No | 7,263 | 722 |
+| Actual: Yes | 479 | 579 |
 
-```powershell
-.\.venv313\Scripts\Activate.ps1
+The dataset is imbalanced, so precision, recall, F1-score, PR-AUC, and the confusion matrix are important alongside accuracy.
+
+## Dataset
+
+This project uses the **Bank Marketing** dataset (`bank-full.csv`). The file is expected at:
+
+```text
+dataset/bank-full.csv
 ```
 
-### 2. Install dependencies (if setting up fresh)
+The dataset is semicolon-separated. The dashboard reads it using `sep=";"`.
+
+The original dataset is associated with the UCI Machine Learning Repository:
+
+- https://archive.ics.uci.edu/dataset/222/bank+marketing
+
+Please review the dataset's original terms and citation requirements when redistributing it.
+
+## Project Structure
+
+```text
+Bank_Term_Deposit_Prediction/
+├── dataset/
+│   └── bank-full.csv
+├── notebooks/
+│   ├── 01_Bank_Marketing_Analysis.ipynb
+│   └── 02_Advanced_Model_Comparison.ipynb
+├── outputs/
+│   ├── test_predictions.csv
+│   ├── customer_segmentation.csv
+│   └── feature_importance.csv
+├── visualizations/
+├── dashboard/
+│   └── app.py
+├── models/
+│   ├── bank_term_deposit_model.pkl
+│   └── model_config.json
+├── .gitignore
+├── requirements.txt
+└── README.md
+```
+
+Some output files may be optional depending on which notebook artifacts have been generated. The dashboard can use available artifacts and provides fallback behavior for some missing outputs.
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/<your-username>/<your-repository>.git
+cd Bank_Term_Deposit_Prediction
+```
+
+Replace the GitHub URL with your repository URL.
+
+### 2. Create and activate a virtual environment
+
+**Windows PowerShell**
 
 ```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+If PowerShell blocks activation, you may use Command Prompt:
+
+```bat
+.venv\Scripts\activate.bat
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 3. Launch BANKVISION from the project root
+### 4. Run the dashboard
 
-```powershell
+From the project root directory:
+
+```bash
 streamlit run dashboard/app.py
 ```
 
-Or without activating the environment:
+Streamlit will display a local URL in the terminal, usually:
 
-```powershell
-.\.venv313\Scripts\streamlit.exe run dashboard/app.py
+```text
+http://localhost:8501
 ```
+
+## Important Compatibility Note
+
+The saved model was created with **scikit-learn 1.8.0**. Use the version pinned in `requirements.txt` when loading the supplied `.pkl` model. Loading a pickle/joblib model with a different scikit-learn version can cause compatibility warnings or errors.
+
+## Machine-Learning Workflow
+
+The project workflow includes:
+
+1. Data loading and exploratory data analysis
+2. Data cleaning and handling of unknown values
+3. Feature preprocessing and engineering
+4. Stratified train/test splitting
+5. Training and comparing classification models
+6. Hyperparameter and decision-threshold selection using validation data
+7. Final evaluation on held-out test data
+8. Saving the selected model and supporting artifacts
+9. Using the trained model in the Streamlit dashboard
+
+The model uses pre-campaign customer and contact-history information. Features such as call duration are excluded from the pre-call prediction workflow because they are not available before a call takes place and can introduce information leakage.
+
+## Responsible Use and Limitations
+
+- Predictions are estimates, not guarantees that a customer will subscribe.
+- The dashboard is a decision-support and academic project, not an automated banking decision system.
+- Model performance can change across campaigns, customer populations, and time periods.
+- Historical test-set results should not be treated as guaranteed future campaign outcomes.
+- The test set should remain reserved for final evaluation; do not repeatedly tune model choices or thresholds against it.
+- Marketing decisions should include human review, applicable privacy requirements, and fairness checks.
+- Feature importance indicates predictive contribution in this model; it does not establish causation.
+
+## Technologies Used
+
+- Python
+- Pandas and NumPy
+- Scikit-learn
+- Streamlit
+- Plotly
+- Matplotlib and Seaborn
+- Joblib
+- Jupyter Notebook
+
+## Author
+
+**Project:** BankVision – Intelligent Banking & Campaign Analytics Platform
+
+Add your name, institution, course, and contact details here if you want them displayed on the GitHub repository.
+
+---
+
+If you find this project useful, consider giving the repository a star.
