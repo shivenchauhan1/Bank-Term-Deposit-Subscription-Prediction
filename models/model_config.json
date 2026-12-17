@@ -1,0 +1,32 @@
+{
+    "model_name": "Gradient Boosting Classifier",
+    "threshold": 0.16000000000000003,
+    "target": "Term Deposit Subscription",
+    "prediction_type": "Binary Classification",
+    "positive_class": 1,
+    "negative_class": 0,
+    "features": [
+        "age",
+        "job",
+        "marital",
+        "education",
+        "default",
+        "balance",
+        "housing",
+        "loan",
+        "contact",
+        "day",
+        "month",
+        "pdays",
+        "previous",
+        "poutcome",
+        "was_previously_contacted",
+        "previous_success",
+        "age_group",
+        "balance_category",
+        "has_previous_campaign",
+        "previous_contact_category",
+        "financial_commitments",
+        "has_any_loan"
+    ]
+}
